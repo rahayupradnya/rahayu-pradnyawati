@@ -1,0 +1,894 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f1 100%);
+  color: #333;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  background: rgba(0, 40, 25, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+}
+
+nav .logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  color: white;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.6s ease;
+}
+
+nav.show-logo .logo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #a2f5d5;
+}
+
+/* HEADER */
+header {
+  position: relative;
+  height: 100vh;
+  background: url('lukisan1.jpg') no-repeat center/cover;
+  background-attachment: fixed; /* Efek paralaks */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+header .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 30, 20, 0.55); /* overlay lebih dramatis */
+  backdrop-filter: blur(6px);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+/* Animasi teks masuk */
+header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s forwards;
+}
+
+header p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s forwards;
+  animation-delay: 0.3s;
+}
+
+/* Tombol animasi */
+.btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #00a86b, #004d99);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s forwards;
+  animation-delay: 0.6s;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #008f5a, #003d7a);
+  transform: scale(1.08); /* lebih membesar */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* SECTION */
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #004d33;
+}
+
+#hobby > p {
+  margin: 20px 0 40px; /* jarak lebih lega */
+  font-size: 1rem;
+  color: #004d33;
+}
+
+/* ABOUT */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.profile-pic {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25), 0 0 40px rgba(0, 168, 107, 0.2);
+}
+
+.profile-pic {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer; /* opsional, supaya terlihat interaktif */
+}
+
+.profile-pic:hover {
+  transform: scale(1.05); /* membesar sedikit */
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3), 0 0 35px rgba(0,168,107,0.2);
+}
+
+.about-text {
+  max-width: 500px;
+  text-align: left;
+}
+
+.social-links {
+  margin-top: 15px;
+}
+
+.social-links a {
+  margin-right: 15px;
+  font-size: 1.4rem;
+  color: #004d33;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: #00a86b;
+}
+
+/* HOBBY (Lukisan) */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 0 40px;
+}
+
+.hobby-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+.hobby-item:hover {
+  transform: scale(1.03);
+}
+
+.hobby-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.4s ease;
+}
+
+.hobby-item:hover img {
+  filter: blur(3px) brightness(0.7);
+}
+
+/* Overlay Tengah */
+.hobby-item .overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(20px);
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transition: all 0.5s ease;
+  padding: 10px;
+}
+
+.hobby-item:hover .overlay {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+.hobby-item .overlay h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.6);
+}
+
+.hobby-item .overlay p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-family: "Poppins", sans-serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+/* HOBBY (Lukisan) */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* default: 4 kolom */
+  gap: 25px;
+  padding: 0 40px;
+}
+
+@media (max-width: 1024px) {
+  .hobby-grid {
+    grid-template-columns: repeat(3, 1fr); /* tablet: 3 kolom */
+  }
+}
+
+@media (max-width: 768px) {
+  .hobby-grid {
+    grid-template-columns: repeat(2, 1fr); /* hp: 2 kolom */
+  }
+}
+
+
+/* CONTACT */
+.contact-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.contact-links a {
+  font-size: 2rem;
+  color: #004d33;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-links a:hover {
+  transform: scale(1.2);
+  color: #00a86b;
+}
+
+/* NAVBAR LINK POP-UP */
+nav ul li a {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 2px;
+  background: #00a86b;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+  transform: scale(1.1);
+  color: #a2f5d5;
+}
+
+nav ul li a:hover::after {
+  width: 60%;
+}
+
+/* ANIMATION */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+/* ANIMATION */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+.fade-in.delay { animation-delay: 0.5s; }
+.fade-in.delay2 { animation-delay: 1s; }
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CURSOR TRACE  */
+.cursor-trace {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: rgba(0, 168, 107, 0.18); /* hijau transparan */
+  border-radius: 50%;
+  filter: blur(4px);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: fadeTrace 0.7s forwards;
+}
+
+@keyframes fadeTrace {
+  0% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+}
+
+
+/* CERTIFICATE */
+.certificate-grid {
+  display: flex;
+  flex-wrap: wrap; /* biar baris baru muncul otomatis */
+  gap: 25px;
+  justify-content: center; /* semua baris otomatis rata tengah */
+  padding: 0 40px;
+  margin-top: 30px;
+}
+
+.certificate-item {
+  flex: 0 0 calc(33.333% - 25px); /* 3 item per baris */
+  box-sizing: border-box;
+}
+
+.certificate-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+}
+
+.certificate-item:hover {
+  transform: scale(1.05);
+}
+
+.certificate-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.certificate-item h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #004d33;
+}
+
+.certificate-item p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .certificate-item {
+    flex: 0 0 calc(50% - 25px); /* 2 item per baris */
+  }
+}
+
+@media (max-width: 600px) {
+  .certificate-item {
+    flex: 0 0 100%; /* 1 item per baris */
+  }
+}
+
+/* CV & LINKEDIN */
+.cv-links {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cv-links .btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #00a86b, #004d99);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.cv-links .btn:hover {
+  background: linear-gradient(135deg, #008f5a, #003d7a);
+  transform: scale(1.08);
+}
+
+/* CV Card */
+.resume-card {
+  width: 100%;                
+  max-width: none;             
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  text-align: center;
+  margin: 0 auto 40px;
+  box-sizing: border-box;
+}
+
+.cv-card p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* PORTFOLIO SECTION */
+#portfolio {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#portfolio h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+  color: #004d33;
+  position: relative;
+}
+
+#portfolio h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #00a86b;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* SUBHEADING (CV, Projects, Certificates) */
+#portfolio h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 60px 0 25px;
+  color: #004d33;
+  position: relative;
+}
+
+#portfolio h3::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: #ccc;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* CV & LinkedIn Card */
+.portfolio-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.portfolio-card p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #444;
+}
+
+/* CV & LinkedIn Buttons */
+.portfolio-links {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.portfolio-links .btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #00a86b, #004d99);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.portfolio-links .btn:hover {
+  background: linear-gradient(135deg, #008f5a, #003d7a);
+  transform: scale(1.08);
+}
+
+/* Project Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 20px 0;
+}
+
+/* Certificates Grid */
+.certificate-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 0 40px;
+  margin-top: 20px;
+}
+
+.certificate-item {
+  flex: 0 0 calc(33.333% - 25px);
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+}
+
+.certificate-item:hover {
+  transform: scale(1.05);
+}
+
+.certificate-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.certificate-item h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #004d33;
+}
+
+.certificate-item p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Responsive Certificates */
+@media (max-width: 1024px) {
+  .certificate-item {
+    flex: 0 0 calc(50% - 25px);
+  }
+}
+
+@media (max-width: 600px) {
+  .certificate-item {
+    flex: 0 0 100%;
+  }
+}
+
+.about-cv {
+  margin-top: 20px;
+}
+
+.about-cv .btn {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #00a86b, #004d99);
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.about-cv .btn:hover {
+  background: linear-gradient(135deg, #008f5a, #003d7a);
+  transform: scale(1.08);
+}
+
+.hobby-scroll {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #07583b #f0f0f0; /* Firefox */
+}
+
+/* Scrollbar custom untuk Chrome/Safari */
+.hobby-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+.hobby-scroll::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+.hobby-scroll::-webkit-scrollbar-thumb {
+  background: #025033;
+  border-radius: 10px;
+}
+
+
+.hobby-item {
+  flex: 0 0 25%; /* tampil 4 item di layar besar */
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  scroll-snap-align: start;
+  transition: transform 0.4s ease;
+}
+
+.hobby-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.4s ease;
+}
+
+.hobby-item:hover img {
+  filter: blur(3px) brightness(0.7);
+}
+
+/* Overlay tetap */
+.hobby-item .overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(20px);
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transition: all 0.5s ease;
+  padding: 10px;
+}
+
+.hobby-item:hover .overlay {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+/* Responsive Hobby Scroll */
+@media (max-width: 1024px) {
+  .hobby-item {
+    flex: 0 0 33.33%; /* tablet: 3 item */
+  }
+}
+
+@media (max-width: 768px) {
+  .hobby-item {
+    flex: 0 0 50%; /* hp: 2 item */
+  }
+}
+
+@media (max-width: 480px) {
+  .hobby-item {
+    flex: 0 0 100%; /* layar kecil: 1 item */
+  }
+}
+
+/* CERTIFICATE - scroll mirip hobby */
+.certificate-scroll {
+  display: flex;
+  gap: 25px;
+  padding: 0 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin; /* Firefox → tipis */
+  scrollbar-color: #045a3a #f0f0f0; /* warna thumb & track */
+}
+
+/* Scrollbar custom untuk Chrome/Safari */
+.certificate-scroll::-webkit-scrollbar {
+  height: 10px; /* tinggi scrollbar */
+}
+.certificate-scroll::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+.certificate-scroll::-webkit-scrollbar-thumb {
+  background: #044830;
+  border-radius: 10px;
+}
+
+
+.certificate-item {
+  flex: 0 0 calc(33.333% - 25px); /* 3 item per layar besar */
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+  scroll-snap-align: start;
+}
+
+.certificate-item:hover {
+  transform: scale(1.05);
+}
+
+.certificate-item {
+  flex: 0 0 calc(33.333% - 25px); /* 3 item per layar besar */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+  scroll-snap-align: start;
+
+  height: auto;          /* biar tingginya fleksibel */
+  overflow: visible;     /* jangan potong isi card */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+
+.certificate-item h4 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #004d33;
+}
+
+.certificate-item p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .certificate-item {
+    flex: 0 0 calc(50% - 25px); /* 2 item per layar sedang */
+  }
+}
+
+@media (max-width: 600px) {
+  .certificate-item {
+    flex: 0 0 80%; /* 1 item besar di layar kecil */
+  }
+}
+
+.certificate-scroll {
+  width: 100%;
+  padding-bottom: 40px; /* kasih ruang supaya footer ga nempel */
+  box-sizing: border-box;
+}
+
+footer {
+  background: #004d33;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  width: 100%;   /* biar full */
+  margin-top: 60px; /* kasih jarak dari section sebelumnya */
+}
+#portfolio {
+  min-height: 400px; /* bebas, supaya footer ga “nyusul” */
+}
+
+.organization-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.organization-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.organization-item:hover {
+  transform: scale(1.03);
+}
+
+.organization-item h4 {
+  font-size: 1.2rem;
+  color: #004d33;
+  margin-bottom: 6px;
+}
+
+.organization-item p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* NAVBAR dasar tetap sama */
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+/* tombol menu (hamburger) */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav ul {
+    display: none; /* sembunyikan menu default */
+    flex-direction: column;
+    position: absolute;
+    top: 60px; /* di bawah navbar */
+    right: 20px;
+    background: rgba(0, 40, 25, 0.95);
+    border-radius: 10px;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  nav ul.show {
+    display: flex; /* tampilkan saat aktif */
+  }
+
+  .menu-toggle {
+    display: block; /* tombol muncul di layar kecil */
+  }
+}
+
